@@ -1,0 +1,6 @@
+[
+  { "name": "1-play.jpg", "query": "?shot=play&seed=1", "caption": "Cover: live garden on Day 5" },
+  { "name": "2-water.jpg", "query": "?shot=water&seed=1", "caption": "Watering: damp soil carries into tomorrow" },
+  { "name": "3-harvest.jpg", "query": "?shot=harvest&seed=1", "caption": "Harvest: basket rising, crops on different schedules" },
+  { "name": "4-nextday.jpg", "query": "?shot=nextday&seed=1", "caption": "Day 6: the same beds grown overnight" }
+]
