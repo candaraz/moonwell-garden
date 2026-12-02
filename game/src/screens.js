@@ -58,9 +58,9 @@ export function drawTitleScreen(ctx, now, time) {
     { text: 'SOIL FERTILITY PERSISTS', tone: '#9ed06c' },
     { text: 'MOONWATER GROWS A NIGHT', tone: '#ffe6ab' },
   ];
-  let chipX = 640 - 345;
+  let chipX = 640 - 352;
   for (const chip of chips) {
-    ctx.font = '700 10px "Trebuchet MS", sans-serif';
+    ctx.font = '700 11px "Trebuchet MS", sans-serif';
     const chipWidth = ctx.measureText(chip.text).width + 30;
     fillRoundedRect(ctx, chipX, 306, chipWidth, 28, 14, 'rgba(243, 232, 210, 0.08)');
     strokeRoundedRect(ctx, chipX, 306, chipWidth, 28, 14, `${chip.tone}55`, 1);
@@ -95,15 +95,15 @@ export function drawTitleScreen(ctx, now, time) {
     ctx.fillStyle = '#f0e8d6';
     ctx.font = '700 11px "Trebuchet MS", sans-serif';
     ctx.fillText(control[1], lineX + keyWidth + 12, lineY - 5);
-    ctx.fillStyle = 'rgba(224, 214, 194, 0.58)';
-    ctx.font = '600 10px "Trebuchet MS", sans-serif';
+    ctx.fillStyle = 'rgba(232, 222, 202, 0.72)';
+    ctx.font = '600 10.5px "Trebuchet MS", sans-serif';
     ctx.fillText(control[2], lineX + keyWidth + 12, lineY + 9);
   });
 
   // The season promise, on the title too.
   ctx.textAlign = 'center';
-  ctx.fillStyle = 'rgba(232, 224, 204, 0.6)';
-  ctx.font = '600 10px "Trebuchet MS", sans-serif';
+  ctx.fillStyle = 'rgba(238, 230, 210, 0.74)';
+  ctx.font = '700 11px "Trebuchet MS", sans-serif';
   ctx.fillText(`TEN DAYS  ·  HARVEST FESTIVAL ON DAY ${SEASON.festivalDay}  ·  FULL MOON ON DAY ${SEASON.fullMoonDay}`, 640, 518);
 
   const pulse = 0.65 + Math.sin(time * 2.2) * 0.2;
@@ -290,15 +290,15 @@ export function drawToast(ctx, state, now) {
   const alpha = Math.min(1, remaining / 300);
   ctx.save();
   ctx.globalAlpha = alpha;
-  ctx.font = '700 12px "Trebuchet MS", sans-serif';
-  const width = ctx.measureText(state.toast.text).width + 40;
+  ctx.font = '700 14px "Trebuchet MS", sans-serif';
+  const width = ctx.measureText(state.toast.text).width + 44;
   const x = 580 - width / 2;
-  fillRoundedRect(ctx, x, 104, width, 30, 15, 'rgba(18, 28, 24, 0.9)');
-  strokeRoundedRect(ctx, x, 104, width, 30, 15, 'rgba(243, 182, 94, 0.45)', 1);
+  fillRoundedRect(ctx, x, 104, width, 32, 16, 'rgba(14, 23, 20, 0.94)');
+  strokeRoundedRect(ctx, x, 104, width, 32, 16, 'rgba(243, 182, 94, 0.55)', 1.2);
   ctx.fillStyle = state.toast.color || '#ffe6ab';
   ctx.textAlign = 'center';
   ctx.textBaseline = 'middle';
-  ctx.fillText(state.toast.text, 580, 119);
+  ctx.fillText(state.toast.text, 580, 120);
   ctx.restore();
 }
 
@@ -319,10 +319,10 @@ export function drawShotCaption(ctx, state) {
     return;
   }
   ctx.save();
-  ctx.font = '700 10px "Trebuchet MS", sans-serif';
-  const width = ctx.measureText(text).width + 36;
-  fillRoundedRect(ctx, 580 - width / 2, 112, width, 26, 13, 'rgba(18, 28, 24, 0.86)');
-  strokeRoundedRect(ctx, 580 - width / 2, 112, width, 26, 13, `${color}66`, 1);
+  ctx.font = '700 12px "Trebuchet MS", sans-serif';
+  const width = ctx.measureText(text).width + 40;
+  fillRoundedRect(ctx, 580 - width / 2, 111, width, 28, 14, 'rgba(14, 23, 20, 0.92)');
+  strokeRoundedRect(ctx, 580 - width / 2, 111, width, 28, 14, `${color}88`, 1.2);
   ctx.fillStyle = color;
   ctx.textAlign = 'center';
   ctx.textBaseline = 'middle';

@@ -1,0 +1,21 @@
+Visual polish pass for Moonwell Garden, the complete gardening game in this repository (game/, vanilla JS canvas modules in game/src/). This session changes LOOKS ONLY.
+
+Frozen, do not touch the behaviour of: all mechanics, economy, prices, seed costs, sale values, growth night counts, soil and water rules, scoring, and game-state logic. config.js, game-state.js, scoring.js, garden-beds.js, inventory.js, moonwell.js and season-calendar.js must keep behaving identically, number for number. Your work belongs in the rendering layer: render-garden.js, render-interface.js, draw-utils.js, the presentation parts of screens.js, and styling in game/index.html. Keep every file's name and single job exactly as they are. Do not commit anything; leave the changes in the working tree.
+
+Why: this game is judged from screenshots shrunk onto one contact sheet, the cover at 768x480 and the other shots much smaller. Today the young growth stages are nearly invisible (a sprout reads as an empty dark bed), the watering action does not read (no visible stream from the can), the harvest moment is flat, and the small text vanishes at small size. Make everything read at a glance when shrunk:
+
+1. Growth stages unmistakable at small size. Each stage gets a distinct, bold silhouette and scale: sprout = a bright two-leaf sprout clearly visible against the soil; young = a small but solid leafy plant; mature = a full lush plant; ready = the full plant plus a big, saturated, glowing fruit with a soft halo ring, so READY beds pop from across the sheet. Each crop (Dewpea, Moonbell, Sunmelon, Emberroot) keeps its own colour identity at every stage, and the stages differ enough in height and footprint that a viewer can sort the six beds by stage without reading any label.
+
+2. Soil and beds richer: visible soil texture and rows; a clear wet-versus-dry read (damp soil darker with a sheen and tiny sparkle droplets, dry soil paler). Plants bigger and centred in their beds, less empty dead space inside each bed.
+
+3. Watering reads as an action: in the watering moment the can tilts over the target bed with a bold arc of droplets falling onto the soil, splash rings where the drops land, and that bed's soil visibly darkened. The watering-can character is bigger and more prominent while it pours.
+
+4. Harvest reads as a moment: the harvested produce pops up big above its bed, produce icons float up toward the harvest basket with sparkle bursts, and the reward text (the amount and the crop name) is large and bold.
+
+5. HUD legibility: larger, bolder, higher-contrast numbers for the readouts that matter: the purse, the season day (5 / 10), the seed counts in the seed pouch, the basket counts and basket value, the stage chips on each bed (SPROUT, YOUNG, MATURE, READY), and the calendar's day numbers. Same layout and panels, just stronger type for those key readouts.
+
+6. Atmosphere: deepen the night garden: a stronger moonwell glow (soft radial light, glowing rim on the well), a few fireflies and star sparkles, a gentle vignette. The beds stay the hero of the frame and everything stays readable.
+
+7. The screenshot scenes (?shot=play, water, harvest, nextday) stay the same scenes and the same staged states; they simply present with the new art: play keeps six beds spanning sprout to ready side by side, water catches the pour mid-action, harvest catches the produce mid-pop, and nextday shows the same beds visibly larger and riper than in play so the overnight growth is obvious side by side.
+
+When you finish, the game must still load with no errors and all five shot states (start, play, water, harvest, nextday) must render.

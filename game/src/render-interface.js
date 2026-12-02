@@ -71,31 +71,31 @@ function drawBrandHeader(ctx, state, time) {
   const moonWidth = ctx.measureText('MOONWELL').width;
   ctx.fillStyle = PALETTE.gold;
   ctx.fillText('GARDEN', 24 + moonWidth + 9, 36);
-  ctx.fillStyle = 'rgba(224, 216, 240, 0.62)';
-  ctx.font = '600 9px "Trebuchet MS", sans-serif';
+  ctx.fillStyle = 'rgba(224, 216, 240, 0.7)';
+  ctx.font = '600 9.5px "Trebuchet MS", sans-serif';
   ctx.fillText('WATER CARRIES 2 DAYS  ·  SOIL KEEPS ITS STRENGTH  ·  NIGHT GROWS CROPS', 25, 76);
 
   // Purse.
-  fillRoundedRect(ctx, 386, 20, 168, 46, 12, 'rgba(18, 25, 22, 0.66)');
-  strokeRoundedRect(ctx, 386, 20, 168, 46, 12, 'rgba(243, 182, 94, 0.4)', 1.2);
-  drawCoin(ctx, 410, 43, 12);
+  fillRoundedRect(ctx, 386, 20, 168, 46, 12, 'rgba(14, 21, 19, 0.82)');
+  strokeRoundedRect(ctx, 386, 20, 168, 46, 12, 'rgba(243, 182, 94, 0.55)', 1.4);
+  drawCoin(ctx, 410, 43, 13);
   ctx.fillStyle = '#ffe6ab';
-  ctx.font = '700 22px Georgia, serif';
-  ctx.fillText(`$${state.coins}`, 430, 44);
-  ctx.fillStyle = 'rgba(232, 220, 196, 0.65)';
-  ctx.font = '700 8px "Trebuchet MS", sans-serif';
-  ctx.fillText('PURSE', 430, 30);
+  ctx.font = '700 26px Georgia, serif';
+  ctx.fillText(`$${state.coins}`, 431, 45);
+  ctx.fillStyle = 'rgba(243, 226, 190, 0.78)';
+  ctx.font = '700 9px "Trebuchet MS", sans-serif';
+  ctx.fillText('PURSE', 431, 30);
 
   // Season chip.
-  fillRoundedRect(ctx, 566, 20, 178, 46, 12, 'rgba(18, 25, 22, 0.66)');
-  strokeRoundedRect(ctx, 566, 20, 178, 46, 12, 'rgba(223, 230, 255, 0.28)', 1.2);
-  ctx.fillStyle = 'rgba(232, 220, 196, 0.65)';
-  ctx.font = '700 8px "Trebuchet MS", sans-serif';
+  fillRoundedRect(ctx, 566, 20, 178, 46, 12, 'rgba(14, 21, 19, 0.82)');
+  strokeRoundedRect(ctx, 566, 20, 178, 46, 12, 'rgba(223, 230, 255, 0.42)', 1.4);
+  ctx.fillStyle = 'rgba(226, 234, 255, 0.78)';
+  ctx.font = '700 9px "Trebuchet MS", sans-serif';
   ctx.fillText('SEASON DAY', 584, 31);
-  ctx.fillStyle = '#f0f2ff';
-  ctx.font = '700 20px Georgia, serif';
-  ctx.fillText(`${Math.min(state.day, SEASON.days)} / ${SEASON.days}`, 584, 50);
-  drawMoonGlyph(ctx, 716, 43, 11, 1);
+  ctx.fillStyle = '#f4f6ff';
+  ctx.font = '700 25px Georgia, serif';
+  ctx.fillText(`${Math.min(state.day, SEASON.days)} / ${SEASON.days}`, 584, 52);
+  drawMoonGlyph(ctx, 720, 43, 13, 1);
   ctx.restore();
 }
 
@@ -106,11 +106,11 @@ function drawSeedPouch(ctx, state) {
   ctx.textBaseline = 'middle';
   ctx.textAlign = 'left';
   ctx.fillStyle = PALETTE.ink;
-  ctx.font = '700 12px "Trebuchet MS", sans-serif';
+  ctx.font = '700 14px "Trebuchet MS", sans-serif';
   ctx.fillText('SEED POUCH', panel.x + 16, panel.y + 22);
-  ctx.fillStyle = PALETTE.inkFaint;
-  ctx.font = '600 9px "Trebuchet MS", sans-serif';
-  ctx.fillText('pick a seed · then click an empty bed', panel.x + 16, panel.y + 37);
+  ctx.fillStyle = PALETTE.inkSoft;
+  ctx.font = '600 9.5px "Trebuchet MS", sans-serif';
+  ctx.fillText('pick a seed · then click an empty bed', panel.x + 16, panel.y + 38);
 
   Object.entries(CROPS).forEach(([cropId, crop], index) => {
     const cardX = panel.x + 12;
@@ -127,20 +127,20 @@ function drawSeedPouch(ctx, state) {
     drawCropEmblem(ctx, cropId, cardX + 32, cardY + 30, 18);
 
     ctx.fillStyle = PALETTE.ink;
-    ctx.font = '700 15px "Trebuchet MS", sans-serif';
-    ctx.fillText(crop.name, cardX + 58, cardY + 21);
+    ctx.font = '700 16px "Trebuchet MS", sans-serif';
+    ctx.fillText(crop.name, cardX + 58, cardY + 20);
     ctx.fillStyle = PALETTE.inkSoft;
-    ctx.font = '600 8.5px "Trebuchet MS", sans-serif';
-    ctx.fillText(crop.note, cardX + 58, cardY + 37);
+    ctx.font = '600 9px "Trebuchet MS", sans-serif';
+    ctx.fillText(crop.note, cardX + 58, cardY + 36);
 
     ctx.fillStyle = PALETTE.ink;
-    ctx.font = '700 12px "Trebuchet MS", sans-serif';
-    ctx.fillText(`SEEDS ×${count}`, cardX + 58, cardY + 61);
+    ctx.font = '700 15px "Trebuchet MS", sans-serif';
+    ctx.fillText(`SEEDS ×${count}`, cardX + 58, cardY + 62);
 
     const canAfford = state.coins >= crop.seedCost;
     fillRoundedRect(ctx, cardX + 146, cardY + 48, 70, 24, 7, canAfford ? '#3e5d43' : '#c3b49b');
     ctx.fillStyle = canAfford ? '#f2f7e8' : '#f4ead9';
-    ctx.font = '700 9px "Trebuchet MS", sans-serif';
+    ctx.font = '700 10px "Trebuchet MS", sans-serif';
     ctx.textAlign = 'center';
     ctx.fillText(`BUY $${crop.seedCost}`, cardX + 181, cardY + 60);
     ctx.textAlign = 'left';
@@ -243,34 +243,34 @@ function drawHarvestBasket(ctx, state) {
   ctx.textAlign = 'left';
   ctx.textBaseline = 'middle';
   ctx.fillStyle = PALETTE.ink;
-  ctx.font = '700 12px "Trebuchet MS", sans-serif';
+  ctx.font = '700 14px "Trebuchet MS", sans-serif';
   ctx.fillText('HARVEST BASKET', panel.x + 16, panel.y + 20);
 
   ctx.textAlign = 'right';
   ctx.fillStyle = PALETTE.goldDeep;
-  ctx.font = '700 15px Georgia, serif';
-  ctx.fillText(`$${state.basketValue}`, panel.x + panel.w - 18, panel.y + 20);
-  ctx.fillStyle = PALETTE.inkFaint;
-  ctx.font = '600 8px "Trebuchet MS", sans-serif';
-  ctx.fillText('BASKET VALUE', panel.x + panel.w - 18, panel.y + 34);
+  ctx.font = '700 21px Georgia, serif';
+  ctx.fillText(`$${state.basketValue}`, panel.x + panel.w - 18, panel.y + 22);
+  ctx.fillStyle = PALETTE.inkSoft;
+  ctx.font = '700 8.5px "Trebuchet MS", sans-serif';
+  ctx.fillText('BASKET VALUE', panel.x + panel.w - 18, panel.y + 36);
 
   Object.entries(CROPS).forEach(([cropId, crop], index) => {
     const itemX = panel.x + 13 + index * 57;
     const itemY = panel.y + 42;
-    drawCropEmblem(ctx, cropId, itemX + 22, itemY + 24, 14);
+    drawCropEmblem(ctx, cropId, itemX + 22, itemY + 20, 15);
     ctx.textAlign = 'center';
     ctx.fillStyle = (state.harvest[cropId] ?? 0) > 0 ? PALETTE.ink : PALETTE.inkFaint;
-    ctx.font = '700 18px "Trebuchet MS", sans-serif';
-    ctx.fillText(`×${state.harvest[cropId] ?? 0}`, itemX + 22, itemY + 55);
+    ctx.font = '700 22px "Trebuchet MS", sans-serif';
+    ctx.fillText(`×${state.harvest[cropId] ?? 0}`, itemX + 22, itemY + 50);
     ctx.fillStyle = PALETTE.inkSoft;
-    ctx.font = '600 8px "Trebuchet MS", sans-serif';
-    ctx.fillText(crop.name, itemX + 22, itemY + 69);
+    ctx.font = '700 8.5px "Trebuchet MS", sans-serif';
+    ctx.fillText(crop.name, itemX + 22, itemY + 66);
   });
 
   ctx.textAlign = 'left';
   ctx.fillStyle = PALETTE.inkSoft;
-  ctx.font = '600 9px "Trebuchet MS", sans-serif';
-  ctx.fillText(`${total} crops sold this season`, panel.x + 16, panel.y + 118);
+  ctx.font = '600 9.5px "Trebuchet MS", sans-serif';
+  ctx.fillText(`${total} crops sold this season`, panel.x + 16, panel.y + 120);
   ctx.restore();
 }
 
@@ -281,11 +281,11 @@ function drawSeasonCalendar(ctx, state, time) {
   ctx.textAlign = 'left';
   ctx.textBaseline = 'middle';
   ctx.fillStyle = PALETTE.ink;
-  ctx.font = '700 13px "Trebuchet MS", sans-serif';
+  ctx.font = '700 14px "Trebuchet MS", sans-serif';
   ctx.fillText('SEASON CALENDAR', panel.x + 16, panel.y + 21);
   ctx.textAlign = 'right';
   ctx.fillStyle = PALETTE.inkSoft;
-  ctx.font = '700 11px "Trebuchet MS", sans-serif';
+  ctx.font = '700 13px "Trebuchet MS", sans-serif';
   ctx.fillText(`DAY ${Math.min(state.day, SEASON.days)} OF ${SEASON.days}`, panel.x + panel.w - 18, panel.y + 21);
 
   const days = seasonCalendar(state);
@@ -309,7 +309,7 @@ function drawSeasonCalendar(ctx, state, time) {
     );
     drawMoonGlyph(ctx, cellX + 14, cellY + 16, 8, entry.phase, entry.isFullMoon);
     ctx.fillStyle = isToday ? '#3a2611' : entry.isPast ? PALETTE.inkFaint : PALETTE.ink;
-    ctx.font = '700 12px "Trebuchet MS", sans-serif';
+    ctx.font = '700 15px "Trebuchet MS", sans-serif';
     ctx.textAlign = 'left';
     ctx.fillText(String(entry.day), cellX + 27, cellY + 16);
 
@@ -329,11 +329,11 @@ function drawSeasonCalendar(ctx, state, time) {
 
   ctx.textAlign = 'left';
   ctx.fillStyle = state.day >= SEASON.festivalDay ? '#a25c19' : PALETTE.inkSoft;
-  ctx.font = '600 9.5px "Trebuchet MS", sans-serif';
-  ctx.fillText(calendarCaption(state), panel.x + 18, panel.y + 140);
+  ctx.font = '700 10.5px "Trebuchet MS", sans-serif';
+  ctx.fillText(calendarCaption(state), panel.x + 18, panel.y + 141);
   ctx.textAlign = 'right';
   ctx.fillStyle = PALETTE.inkFaint;
-  ctx.font = '600 8px "Trebuchet MS", sans-serif';
+  ctx.font = '600 8.5px "Trebuchet MS", sans-serif';
   ctx.fillText('● festival   ● full moon', panel.x + panel.w - 18, panel.y + 140);
   ctx.restore();
 }
@@ -370,7 +370,7 @@ function drawMoonwell(ctx, state, time) {
   ctx.textAlign = 'left';
   ctx.textBaseline = 'middle';
   ctx.fillStyle = '#a9f4ea';
-  ctx.font = '700 13px "Trebuchet MS", sans-serif';
+  ctx.font = '700 14px "Trebuchet MS", sans-serif';
   ctx.fillText('THE MOONWELL', panel.x + 16, panel.y + 22);
   ctx.fillStyle = 'rgba(207, 239, 232, 0.65)';
   ctx.font = '600 8.5px "Trebuchet MS", sans-serif';
@@ -379,12 +379,13 @@ function drawMoonwell(ctx, state, time) {
   // The well.
   const wellX = panel.x + 66;
   const wellY = panel.y + 128;
-  const glow = ctx.createRadialGradient(wellX, wellY - 26, 3, wellX, wellY - 26, 62);
-  glow.addColorStop(0, 'rgba(126, 227, 216, 0.45)');
+  const glow = ctx.createRadialGradient(wellX, wellY - 34, 4, wellX, wellY - 34, 96);
+  glow.addColorStop(0, 'rgba(150, 246, 234, 0.55)');
+  glow.addColorStop(0.45, 'rgba(126, 227, 216, 0.2)');
   glow.addColorStop(1, 'rgba(126, 227, 216, 0)');
   ctx.fillStyle = glow;
   ctx.beginPath();
-  ctx.arc(wellX, wellY - 26, 62, 0, Math.PI * 2);
+  ctx.arc(wellX, wellY - 34, 96, 0, Math.PI * 2);
   ctx.fill();
 
   ctx.fillStyle = '#2b3d38';
@@ -422,6 +423,16 @@ function drawMoonwell(ctx, state, time) {
   ctx.beginPath();
   ctx.ellipse(wellX + Math.sin(time * 1.5) * 4, wellY - 8, 16, 4.5, 0, 0, Math.PI * 2);
   ctx.stroke();
+  // A glowing rim around the well mouth.
+  ctx.save();
+  ctx.shadowColor = 'rgba(169, 244, 234, 0.9)';
+  ctx.shadowBlur = 12;
+  ctx.strokeStyle = `rgba(196, 255, 248, ${0.7 + Math.sin(time * 2.2) * 0.2})`;
+  ctx.lineWidth = 2;
+  ctx.beginPath();
+  ctx.ellipse(wellX, wellY - 8, 31, 9, 0, 0, Math.PI * 2);
+  ctx.stroke();
+  ctx.restore();
 
   // Drops.
   const drops = moonwellDrops(state);
@@ -505,7 +516,7 @@ function drawGardenLedger(ctx, state) {
     ctx.font = '700 8px "Trebuchet MS", sans-serif';
     ctx.fillText(stat.label, statX, panel.y + 218);
     ctx.fillStyle = index === 1 ? PALETTE.goldDeep : PALETTE.ink;
-    ctx.font = '700 22px Georgia, serif';
+    ctx.font = '700 24px Georgia, serif';
     ctx.fillText(stat.value, statX, panel.y + 242);
   });
 
@@ -550,8 +561,8 @@ function drawToolbar(ctx, state, time) {
     ctx.font = '700 8px "Trebuchet MS", sans-serif';
     ctx.fillText(tool.key, slotX + 8, slotY + 10);
     drawToolGlyph(ctx, tool.id, slotX + 22, slotY + 34, active, time);
-    ctx.fillStyle = active ? PALETTE.ink : 'rgba(232, 220, 196, 0.78)';
-    ctx.font = '700 8.5px "Trebuchet MS", sans-serif';
+    ctx.fillStyle = active ? PALETTE.ink : 'rgba(232, 220, 196, 0.82)';
+    ctx.font = '700 9.5px "Trebuchet MS", sans-serif';
     ctx.fillText(tool.short.toUpperCase(), slotX + 42, slotY + 37);
   });
 
@@ -566,7 +577,7 @@ function drawToolbar(ctx, state, time) {
   roundedRectPath(ctx, end.x, end.y, end.w, end.h, 10);
   ctx.stroke();
   ctx.fillStyle = '#3a2611';
-  ctx.font = '700 12px "Trebuchet MS", sans-serif';
+  ctx.font = '700 14px "Trebuchet MS", sans-serif';
   ctx.textAlign = 'center';
   ctx.fillText('END DAY', end.x + end.w / 2, end.y + 27);
   ctx.font = '600 8px "Trebuchet MS", sans-serif';
