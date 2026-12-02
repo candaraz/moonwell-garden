@@ -347,7 +347,7 @@ function drawBed(ctx, bed, state, now, time) {
       const left = info.crop.nights - bed.growth;
       ctx.fillStyle = 'rgba(244, 232, 208, 0.78)';
       ctx.font = '700 9.5px "Trebuchet MS", sans-serif';
-      ctx.fillText(`${left} night${left === 1 ? '' : 's'} left`, x + w - 22, y + 47);
+      ctx.fillText(`${left} night${left === 1 ? '' : 's'} left`, x + w - 22, y + 54);
     }
   }
 
@@ -363,13 +363,13 @@ function drawBed(ctx, bed, state, now, time) {
   // Bottom info line: dampness, soil, payoff.
   ctx.font = '700 10.5px "Trebuchet MS", sans-serif';
   ctx.textAlign = 'left';
-  drawDrop(ctx, x + 23, y + h - 24, 3.4, wet ? '#8fe3d9' : '#8b725b');
+  drawDrop(ctx, x + 14, y + h - 22, 3.2, wet ? '#8fe3d9' : '#8b725b');
   ctx.fillStyle = wet ? '#9cf0e5' : '#cfb190';
-  ctx.fillText(dampLabel(bed), x + 32, y + h - 22);
+  ctx.fillText(dampLabel(bed), x + 22, y + h - 22);
 
   ctx.fillStyle = 'rgba(240, 226, 200, 0.82)';
   ctx.textAlign = 'center';
-  ctx.fillText(`soil ${Math.round(bed.fertility)}%`, x + w / 2 + 4, y + h - 22);
+  ctx.fillText(`soil ${Math.round(bed.fertility)}%`, x + w / 2 + 12, y + h - 22);
 
   if (bed.crop) {
     const preview = harvestValueForBed(state, bed);
@@ -377,21 +377,23 @@ function drawBed(ctx, bed, state, now, time) {
     ctx.fillStyle = ready ? '#ffd98a' : 'rgba(240, 226, 200, 0.68)';
     ctx.font = '700 12px "Trebuchet MS", sans-serif';
     ctx.fillText(ready ? `$${preview.value}` : `$${preview.value}?`, x + w - 18, y + h - 22);
-    if (ready) drawCoin(ctx, x + w - 58, y + h - 22, 7);
   }
 
   // Overnight growth marker.
   if (state.lastGrown?.some((item) => item.index === bed.id)) {
     const bob = Math.sin(time * 3 + bed.id) * 2;
+    // Bottom-row beds sit under the top row; lift this pill up into the open
+    // soil area so it cannot overlap the bed footer above it (Moonbell).
+    const pillLift = bed.id === 4 ? 92 : 62;
     ctx.save();
     ctx.shadowColor = 'rgba(243, 182, 94, 0.7)';
     ctx.shadowBlur = 10;
-    fillRoundedRect(ctx, x + w / 2 - 48, y - 16 + bob, 96, 21, 10.5, '#f3b65e');
+    fillRoundedRect(ctx, x + w / 2 - 48, y - pillLift + bob, 96, 21, 10.5, '#f3b65e');
     ctx.restore();
     ctx.fillStyle = '#33200d';
     ctx.font = '700 10px "Trebuchet MS", sans-serif';
     ctx.textAlign = 'center';
-    ctx.fillText('GREW OVERNIGHT', x + w / 2, y - 5 + bob);
+    ctx.fillText('GREW OVERNIGHT', x + w / 2, y - pillLift + 11 + bob);
   }
 
   // Harvest flash: a warm double ring on the emptied bed.
@@ -998,7 +1000,7 @@ function drawHarvestMoment(ctx, state, now, time) {
   if (!cropId) return;
   const crop = CROPS[cropId];
   const centreX = bed.x + bed.w / 2;
-  const popY = bed.y + bed.h * 0.66;
+  const popY = bed.y - 20;
   const bob = Math.sin(time * 2.6) * 4;
 
   // A saturated halo ring behind the produce.
@@ -1236,28 +1238,55 @@ function drawWateringCan(ctx, state, now, time) {
   const pouring = state.pourBed !== null && state.pourBed !== undefined && now < state.pourUntil;
   const charged = state.canCharged;
   const target = pouring ? state.beds[state.pourBed] : null;
-  const centreX = 775;
-  const centreY = 636;
-  const shiftX = target ? clamp((target.x + target.w / 2 - centreX) * 0.34, -92, 92) : 0;
-  const liftY = pouring ? -16 : Math.sin(time * 1.4) * 3;
-  const tilt = pouring ? -0.24 : Math.sin(time * 1.4) * 0.02;
-  const scale = pouring ? 1.16 : 1;
+
+  // The rose head is the pour point at the end of the long spout.
+  const localRose = { x: -240, y: 46 };
+
+  let centreX;
+  let centreY;
+  let shiftX = 0;
+  let liftY = 0;
+  let tilt = Math.sin(time * 1.4) * 0.02;
+  let scale = 1;
+
+  if (pouring && target) {
+    // Raised and tilted so the spout points up toward the target bed, with the
+    // rose head resting just below the bed's front edge.
+    // Rose head sits just past the end of the target bed's footer text, over
+    // the bed's frame corner, so it no longer clips the "soil 66%" readout.
+    // Rose head sits at the target bed's front-right corner, entirely past the
+    // price text, with the stream arcing back left onto the bed.
+    const roseX = target.x + target.w + 14;
+    const roseY = target.y + target.h + 4;
+    // Shifted down/right into the dark gap beside the bed so the bed's footer
+    // text stays readable, while the rose head remains at the bed's front edge.
+    centreX = 1050;
+    centreY = 560;
+    const dx = roseX - centreX;
+    const dy = roseY - centreY;
+    const localLen = Math.hypot(localRose.x, localRose.y);
+    scale = Math.hypot(dx, dy) / localLen;
+    tilt = Math.atan2(dy, dx) - Math.atan2(localRose.y, localRose.x);
+  } else {
+    centreX = 835;
+    centreY = 632;
+    liftY = Math.sin(time * 1.4) * 3;
+  }
 
   ctx.save();
   ctx.fillStyle = 'rgba(4, 10, 8, 0.45)';
   ctx.beginPath();
-  ctx.ellipse(centreX + shiftX, 706, 66 * scale, 9, 0, 0, Math.PI * 2);
+  ctx.ellipse(centreX + shiftX, centreY + 74 * scale, 74 * scale, 10 * scale, 0, 0, Math.PI * 2);
   ctx.fill();
   ctx.restore();
 
   const cos = Math.cos(tilt);
   const sin = Math.sin(tilt);
-  const localSpout = { x: -98, y: -46 };
-  const spoutWorldX = centreX + shiftX + (localSpout.x * cos - localSpout.y * sin) * scale;
-  const spoutWorldY = centreY + liftY + (localSpout.x * sin + localSpout.y * cos) * scale;
+  const roseWorldX = centreX + shiftX + (localRose.x * cos - localRose.y * sin) * scale;
+  const roseWorldY = centreY + liftY + (localRose.x * sin + localRose.y * cos) * scale;
 
   if (pouring && target) {
-    drawPourStream(ctx, spoutWorldX, spoutWorldY, target, time, charged);
+    drawPourStream(ctx, roseWorldX, roseWorldY, target, time, charged);
   }
 
   ctx.save();
@@ -1266,87 +1295,112 @@ function drawWateringCan(ctx, state, now, time) {
   ctx.scale(scale, scale);
 
   if (charged) {
-    const aura = ctx.createRadialGradient(0, 0, 10, 0, 0, 110);
+    const aura = ctx.createRadialGradient(0, 0, 10, 0, 0, 120);
     aura.addColorStop(0, 'rgba(126, 227, 216, 0.34)');
     aura.addColorStop(1, 'rgba(126, 227, 216, 0)');
     ctx.fillStyle = aura;
     ctx.beginPath();
-    ctx.arc(0, 0, 110, 0, Math.PI * 2);
+    ctx.arc(0, 0, 120, 0, Math.PI * 2);
     ctx.fill();
   }
 
-  // Spout.
+  // Handle: a clear arched handle rising above the body.
+  ctx.strokeStyle = '#256f6e';
+  ctx.lineWidth = 13;
   ctx.lineCap = 'round';
-  ctx.strokeStyle = '#256f6e';
-  ctx.lineWidth = 15;
   ctx.beginPath();
-  ctx.moveTo(-28, -14);
-  ctx.quadraticCurveTo(-62, -30, -98, -46);
-  ctx.stroke();
-  ctx.strokeStyle = '#63cdc6';
-  ctx.lineWidth = 8;
-  ctx.beginPath();
-  ctx.moveTo(-28, -14);
-  ctx.quadraticCurveTo(-62, -30, -98, -46);
-  ctx.stroke();
-  ctx.fillStyle = '#c9873b';
-  ctx.beginPath();
-  ctx.ellipse(-101, -48, 9, 6.5, -0.35, 0, Math.PI * 2);
-  ctx.fill();
-  ctx.fillStyle = '#f3b65e';
-  ctx.beginPath();
-  ctx.ellipse(-103, -50, 4.4, 3, -0.35, 0, Math.PI * 2);
-  ctx.fill();
-
-  // Handle, drawn behind the body.
-  ctx.strokeStyle = '#256f6e';
-  ctx.lineWidth = 11;
-  ctx.beginPath();
-  ctx.arc(0, -30, 27, Math.PI * 1.02, Math.PI * 1.98);
+  ctx.moveTo(-30, -26);
+  ctx.quadraticCurveTo(0, -86, 34, -26);
   ctx.stroke();
   ctx.strokeStyle = '#7ee3d8';
-  ctx.lineWidth = 5;
+  ctx.lineWidth = 6;
   ctx.beginPath();
-  ctx.arc(0, -30, 27, Math.PI * 1.02, Math.PI * 1.98);
+  ctx.moveTo(-30, -26);
+  ctx.quadraticCurveTo(0, -86, 34, -26);
   ctx.stroke();
 
-  // Body.
-  const body = ctx.createLinearGradient(-38, -34, 38, 40);
+  // Spout: long tube angling downward to the rose head.
+  ctx.lineCap = 'round';
+  ctx.strokeStyle = '#256f6e';
+  ctx.lineWidth = 16;
+  ctx.beginPath();
+  ctx.moveTo(-34, 10);
+  ctx.quadraticCurveTo(-135, 22, -226, 40);
+  ctx.stroke();
+  ctx.strokeStyle = '#63cdc6';
+  ctx.lineWidth = 9;
+  ctx.beginPath();
+  ctx.moveTo(-34, 10);
+  ctx.quadraticCurveTo(-135, 22, -226, 40);
+  ctx.stroke();
+  ctx.strokeStyle = 'rgba(255,255,255,0.55)';
+  ctx.lineWidth = 3;
+  ctx.beginPath();
+  ctx.moveTo(-38, 7);
+  ctx.quadraticCurveTo(-135, 18, -226, 36);
+  ctx.stroke();
+
+  // Rose head: a distinct flared sprinkler face at the spout tip.
+  ctx.save();
+  ctx.translate(localRose.x, localRose.y);
+  ctx.rotate(0.32);
+  const rose = ctx.createLinearGradient(-20, -14, 20, 14);
+  rose.addColorStop(0, '#f3b65e');
+  rose.addColorStop(1, '#c9873b');
+  ctx.fillStyle = rose;
+  fillRoundedRect(ctx, -22, -14, 44, 28, 9, rose);
+  ctx.strokeStyle = '#8a5a26';
+  ctx.lineWidth = 1.6;
+  roundedRectPath(ctx, -22, -14, 44, 28, 9);
+  ctx.stroke();
+  // Sprinkler holes.
+  ctx.fillStyle = 'rgba(90, 55, 20, 0.7)';
+  for (let row = 0; row < 2; row += 1) {
+    for (let col = 0; col < 5; col += 1) {
+      ctx.beginPath();
+      ctx.arc(-13 + col * 6.5, -5 + row * 10, 1.7, 0, Math.PI * 2);
+      ctx.fill();
+    }
+  }
+  ctx.restore();
+
+  // Body: rounded, bold.
+  const body = ctx.createLinearGradient(-44, -40, 44, 46);
   body.addColorStop(0, '#b6f7ee');
   body.addColorStop(0.35, '#63cdc6');
   body.addColorStop(1, '#2a8583');
-  fillRoundedRect(ctx, -38, -34, 76, 76, 17, body);
+  fillRoundedRect(ctx, -44, -38, 88, 86, 24, body);
   ctx.strokeStyle = '#1f6b6a';
-  ctx.lineWidth = 2.2;
-  roundedRectPath(ctx, -38, -34, 76, 76, 17);
+  ctx.lineWidth = 2.4;
+  roundedRectPath(ctx, -44, -38, 88, 86, 24);
   ctx.stroke();
 
   // Brass bands and a moon rune.
   ctx.fillStyle = '#c9873b';
-  ctx.fillRect(-38, -16, 76, 4.5);
-  ctx.fillRect(-38, 20, 76, 4.5);
+  ctx.fillRect(-44, -12, 88, 5);
+  ctx.fillRect(-44, 26, 88, 5);
   ctx.strokeStyle = 'rgba(20, 78, 76, 0.6)';
   ctx.lineWidth = 1.6;
   ctx.beginPath();
-  ctx.arc(2, 2, 11, 0, Math.PI * 2);
+  ctx.arc(4, 6, 13, 0, Math.PI * 2);
   ctx.stroke();
   ctx.fillStyle = 'rgba(240, 255, 252, 0.8)';
   ctx.beginPath();
-  ctx.arc(1, 2, 6, 0, Math.PI * 2);
+  ctx.arc(3, 6, 7, 0, Math.PI * 2);
   ctx.fill();
 
   // Water-level window.
-  fillRoundedRect(ctx, -30, 4, 9, 26, 4.5, 'rgba(14, 58, 56, 0.6)');
-  fillRoundedRect(ctx, -29, 13, 7, 16, 3.5, 'rgba(169, 244, 234, 0.9)');
+  fillRoundedRect(ctx, -34, 8, 10, 30, 5, 'rgba(14, 58, 56, 0.6)');
+  fillRoundedRect(ctx, -33, 18, 8, 18, 4, 'rgba(169, 244, 234, 0.9)');
 
   // Hands: two gloved grips on the handle and body.
-  drawHand(ctx, -40, 6, -0.3);
-  drawHand(ctx, 42, 14, 0.25);
-  drawSleeve(ctx, -58, 20, -0.45);
-  drawSleeve(ctx, 60, 30, 0.4);
+  drawHand(ctx, -46, 8, -0.3);
+  drawHand(ctx, 48, 16, 0.25);
+  drawSleeve(ctx, -64, 24, -0.45);
+  drawSleeve(ctx, 66, 32, 0.4);
 
   if (pouring) {
-    drawStar(ctx, -108, -54, 5, '#ffffff', 0.6 + Math.sin(time * 8) * 0.3);
+    drawStar(ctx, localRose.x - 14, localRose.y, 5, '#ffffff', 0.6 + Math.sin(time * 8) * 0.3);
   }
 
   ctx.restore();

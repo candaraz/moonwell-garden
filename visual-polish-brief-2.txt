@@ -1,0 +1,27 @@
+Visual polish round 2 for Moonwell Garden, the complete gardening game in this repository (game/, vanilla JS canvas modules in game/src/). This session changes LOOKS ONLY, exactly like the previous polish round.
+
+Frozen, do not touch the behaviour of: all mechanics, economy, prices, seed costs, sale values, growth night counts, soil and water rules, scoring, and game-state logic. config.js, game-state.js, scoring.js, garden-beds.js, inventory.js, moonwell.js and season-calendar.js must keep behaving identically, number for number. Your work belongs in the rendering layer: render-garden.js, render-interface.js, draw-utils.js, the presentation parts of screens.js, and styling in game/index.html. Keep every file's name and single job exactly as they are. Do not commit anything; leave the changes in the working tree.
+
+Why: the reviewer of the polished screenshots gave exactly two complaints. Fix these two things thoroughly and do not redesign anything else.
+
+COMPLAINT 1 — Cramped, touching type. The reviewer: "some of the letters crowd and touch each other." Audit every piece of on-screen text at the real 1280x720 render and fix the spacing everywhere it is tight:
+
+- Bed footer lines: the moisture readout runs together — it renders like "damp ×2soil 84%", the multiplier glyph touching the word "soil", and the price crowds the percentage. Give each element real breathing room (clear gaps between the damp/dry word, the multiplier, the word soil, the percentage, and the price). If the line does not fit comfortably, change the layout or drop a redundant element rather than squeezing the type.
+- The "N nights left" line under each bed's stage chip sits almost on top of the chip. Increase the line gap so name/chip line and the nights line clearly separate.
+- Harvest shot: the big popped produce graphic overlaps the harvested bed's footer text and hides characters; the reward pill and the "basket ×N" pill overlap bed art and labels. Reposition the pop and the pills so no text is ever covered by art and no pill covers a label.
+- Next-day shot: the "GREW OVERNIGHT" pills sit on the bed frames and crowd the crop-name and stage labels. Move them fully clear of the frames and labels (for example up into the empty band above the beds) so nothing touches anything.
+- Season calendar: the day numerals touch the moon dots (they read like "●1", "●2"). Put a clear gap between each dot and its number, and keep numbers off the cell edges.
+- The tagline under the title ("WATER CARRIES 2 DAYS · SOIL KEEPS ITS STRENGTH · NIGHT GROWS CROPS") is tracked so tight the separators nearly touch the letters. Loosen the letter-spacing.
+- The micro-label above the tool buttons ("WATERING CAN · WATER A BED · DAMP 2 DAYS") is tiny and cramped, and the small key numbers (1 / 2 / 3) crowd the tool buttons' corners. Give the label more room and the key badges clear padding from the button edges and icons.
+- Harvest basket panel: the ×N counts crowd their icons, and the crop names under the icons are tiny and tight. Add spacing and a little more size.
+- Moonwell panel: the "2 OF 3 DROPS" caption crowds the drop icons above it. Add vertical room.
+
+General rule for all text in the game: proper letter-spacing, line-height and padding; no overlapping or touching glyphs anywhere; no label colliding with an icon or with bed art. If a label needs more room, enlarge its area or shorten the wording — never squeeze the type.
+
+COMPLAINT 2 — The watering can looks bad. Today it reads as a rounded blob with a stick: a boxy teal body, a short diagonal spout ending in a knob, a thin handle arc, and in the watering shot it sits upright while a giant water arc emerges from behind it. Redraw it as a proper, instantly recognizable watering can, everywhere it appears (the large character in the garden scene and the small CAN tool icon in the tools bar):
+
+- A rounded body, a long spout that angles downward and ends in a distinct rose head (a wider, flared sprinkler face, clearly a different shape from the spout tube), and a clear arched handle. Clean bold shapes with a readable silhouette, drawn large.
+- In the watering shot the can must read as a can POURING: tilted forward, spout pointing down toward the target bed, and the water arc and droplets visibly leaving the rose head — the stream starts at the rose head, not from behind or above the can. Splash rings still land on the target bed.
+- In the still shots the can sits naturally inside the scene, fully visible (not awkwardly cropped by the tools bar or the frame edge), and still reads as a watering can at contact-sheet size.
+
+The screenshot scenes (?shot=play, water, harvest, nextday) stay the same scenes with the same staged states and the same numbers; they simply present with the fixed type and the redrawn can. When you finish, the game must still load with no errors and all five shot states (start, play, water, harvest, nextday) must render.

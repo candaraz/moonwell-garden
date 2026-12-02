@@ -348,16 +348,17 @@ export function startMoonwellGarden() {
       const bed = state.beds[state.harvestFlashBed ?? 3];
       state.floaters.push({
         x: bed.x + bed.w / 2,
-        y: bed.y + 62,
+        y: bed.y - 46,
         text: '+$14 Dewpea',
         color: '#ffd98a',
         born: now,
         life: 900000,
         size: 17,
       });
+      const emberBed = state.beds[4];
       state.floaters.push({
-        x: bed.x + bed.w / 2 + 68,
-        y: bed.y + 104,
+        x: emberBed.x + 62,
+        y: emberBed.y + 96,
         text: 'basket ×7',
         color: '#b9ef6a',
         born: now,

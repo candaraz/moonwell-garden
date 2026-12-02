@@ -73,7 +73,9 @@ function drawBrandHeader(ctx, state, time) {
   ctx.fillText('GARDEN', 24 + moonWidth + 9, 36);
   ctx.fillStyle = 'rgba(224, 216, 240, 0.7)';
   ctx.font = '600 9.5px "Trebuchet MS", sans-serif';
+  ctx.letterSpacing = '2.6px';
   ctx.fillText('WATER CARRIES 2 DAYS  ·  SOIL KEEPS ITS STRENGTH  ·  NIGHT GROWS CROPS', 25, 76);
+  ctx.letterSpacing = '0px';
 
   // Purse.
   fillRoundedRect(ctx, 386, 20, 168, 46, 12, 'rgba(14, 21, 19, 0.82)');
@@ -255,16 +257,16 @@ function drawHarvestBasket(ctx, state) {
   ctx.fillText('BASKET VALUE', panel.x + panel.w - 18, panel.y + 36);
 
   Object.entries(CROPS).forEach(([cropId, crop], index) => {
-    const itemX = panel.x + 13 + index * 57;
-    const itemY = panel.y + 42;
-    drawCropEmblem(ctx, cropId, itemX + 22, itemY + 20, 15);
+    const itemX = panel.x + 16 + index * 58;
+    const itemY = panel.y + 38;
+    drawCropEmblem(ctx, cropId, itemX + 22, itemY + 18, 15);
     ctx.textAlign = 'center';
     ctx.fillStyle = (state.harvest[cropId] ?? 0) > 0 ? PALETTE.ink : PALETTE.inkFaint;
-    ctx.font = '700 22px "Trebuchet MS", sans-serif';
-    ctx.fillText(`×${state.harvest[cropId] ?? 0}`, itemX + 22, itemY + 50);
+    ctx.font = '700 20px "Trebuchet MS", sans-serif';
+    ctx.fillText(`×${state.harvest[cropId] ?? 0}`, itemX + 22, itemY + 48);
     ctx.fillStyle = PALETTE.inkSoft;
-    ctx.font = '700 8.5px "Trebuchet MS", sans-serif';
-    ctx.fillText(crop.name, itemX + 22, itemY + 66);
+    ctx.font = '700 9.5px "Trebuchet MS", sans-serif';
+    ctx.fillText(crop.name, itemX + 22, itemY + 64);
   });
 
   ctx.textAlign = 'left';
@@ -307,11 +309,11 @@ function drawSeasonCalendar(ctx, state, time) {
       isToday ? PALETTE.goldDeep : entry.isFestival ? '#cfa04f' : 'rgba(150, 126, 94, 0.3)',
       isToday ? 2 : 1,
     );
-    drawMoonGlyph(ctx, cellX + 14, cellY + 16, 8, entry.phase, entry.isFullMoon);
+    drawMoonGlyph(ctx, cellX + 12, cellY + 16, 8, entry.phase, entry.isFullMoon);
     ctx.fillStyle = isToday ? '#3a2611' : entry.isPast ? PALETTE.inkFaint : PALETTE.ink;
     ctx.font = '700 15px "Trebuchet MS", sans-serif';
     ctx.textAlign = 'left';
-    ctx.fillText(String(entry.day), cellX + 27, cellY + 16);
+    ctx.fillText(String(entry.day), cellX + 28, cellY + 16);
 
     if (entry.isFestival) {
       ctx.fillStyle = '#a25c19';
@@ -453,11 +455,11 @@ function drawMoonwell(ctx, state, time) {
   ctx.textAlign = 'left';
   ctx.fillStyle = status.tone === 'charged' ? '#ffe6ab' : '#a9f4ea';
   ctx.font = '700 9px "Trebuchet MS", sans-serif';
-  ctx.fillText(status.label, panel.x + 132, panel.y + 77);
+  ctx.fillText(status.label, panel.x + 132, panel.y + 82);
 
   ctx.fillStyle = 'rgba(220, 242, 235, 0.8)';
   ctx.font = '600 10px "Trebuchet MS", sans-serif';
-  drawWrappedText(ctx, 'Water a crop with moonwater and it grows one whole night instantly, glowing soil and all.', panel.x + 132, panel.y + 96, 226, 14);
+  drawWrappedText(ctx, 'Water a crop with moonwater and it grows one whole night instantly, glowing soil and all.', panel.x + 132, panel.y + 98, 226, 14);
 
   const canCharge = state.moonwater > 0 && !state.canCharged;
   fillRoundedRect(ctx, panel.x + 126, panel.y + 150, 180, 32, 9, canCharge ? '#2f8f8d' : 'rgba(47, 143, 141, 0.3)');
@@ -541,13 +543,15 @@ function drawToolbar(ctx, state, time) {
   ctx.textAlign = 'left';
   ctx.textBaseline = 'middle';
   ctx.fillStyle = 'rgba(232, 220, 196, 0.62)';
-  ctx.font = '700 8px "Trebuchet MS", sans-serif';
-  ctx.fillText('TOOLS', bar.x + 14, bar.y + 13);
+  ctx.font = '700 9px "Trebuchet MS", sans-serif';
+  ctx.fillText('TOOLS', bar.x + 14, bar.y + 12);
   const activeTool = TOOLS.find((tool) => tool.id === state.tool) ?? TOOLS[0];
   ctx.textAlign = 'right';
   ctx.fillStyle = 'rgba(232, 220, 196, 0.5)';
-  ctx.font = '600 8px "Trebuchet MS", sans-serif';
-  ctx.fillText(`${activeTool.name.toUpperCase()} · ${activeTool.hint.toUpperCase()}`, bar.x + bar.w - 14, bar.y + 13);
+  ctx.font = '600 9px "Trebuchet MS", sans-serif';
+  ctx.letterSpacing = '0.6px';
+  ctx.fillText(`${activeTool.name.toUpperCase()} · ${activeTool.hint.toUpperCase()}`, bar.x + bar.w - 14, bar.y + 12);
+  ctx.letterSpacing = '0px';
   ctx.textAlign = 'left';
 
   TOOLS.forEach((tool, index) => {
@@ -557,10 +561,16 @@ function drawToolbar(ctx, state, time) {
     fillRoundedRect(ctx, slotX, slotY, 86, 66, 10, active ? '#f3e8d2' : 'rgba(240, 226, 198, 0.09)');
     strokeRoundedRect(ctx, slotX, slotY, 86, 66, 10, active ? PALETTE.gold : 'rgba(240, 226, 198, 0.2)', active ? 2 : 1);
 
-    ctx.fillStyle = active ? 'rgba(74, 57, 38, 0.55)' : 'rgba(232, 220, 196, 0.55)';
-    ctx.font = '700 8px "Trebuchet MS", sans-serif';
-    ctx.fillText(tool.key, slotX + 8, slotY + 10);
-    drawToolGlyph(ctx, tool.id, slotX + 22, slotY + 34, active, time);
+    ctx.font = '700 8.5px "Trebuchet MS", sans-serif';
+    const keyWidth = Math.max(16, ctx.measureText(tool.key).width + 8);
+    fillRoundedRect(ctx, slotX + 6, slotY + 4, keyWidth, 16, 4, active ? 'rgba(243, 182, 94, 0.28)' : 'rgba(232, 220, 196, 0.12)');
+    ctx.fillStyle = active ? PALETTE.ink : 'rgba(232, 220, 196, 0.82)';
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    ctx.fillText(tool.key, slotX + 6 + keyWidth / 2, slotY + 12);
+    ctx.textAlign = 'left';
+    ctx.textBaseline = 'middle';
+    drawToolGlyph(ctx, tool.id, slotX + 24, slotY + 36, active, time);
     ctx.fillStyle = active ? PALETTE.ink : 'rgba(232, 220, 196, 0.82)';
     ctx.font = '700 9.5px "Trebuchet MS", sans-serif';
     ctx.fillText(tool.short.toUpperCase(), slotX + 42, slotY + 37);
@@ -592,20 +602,42 @@ function drawToolGlyph(ctx, toolId, x, y, active, time) {
   ctx.save();
   ctx.translate(x, y);
   if (toolId === 'can') {
-    ctx.strokeStyle = active ? '#2f8f8d' : '#8fb7ad';
-    ctx.lineWidth = 3;
-    ctx.beginPath();
-    ctx.moveTo(-4, -2);
-    ctx.lineTo(-14, -8);
-    ctx.stroke();
-    fillRoundedRect(ctx, -4, -9, 20, 18, 4, active ? '#63cdc6' : '#5d7f78');
-    ctx.fillStyle = active ? '#c9873b' : '#8a9c92';
-    ctx.fillRect(-4, -2, 20, 2);
-    ctx.strokeStyle = active ? '#2f8f8d' : '#8fb7ad';
+    // Mini watering can silhouette: side profile with long spout and flared rose.
+    const bodyFill = active ? '#63cdc6' : '#5d7f78';
+    const metal = active ? '#2f8f8d' : '#8fb7ad';
+    const brass = active ? '#c9873b' : '#8a9c92';
+    ctx.lineCap = 'round';
+    // Handle arch rising above the body.
+    ctx.strokeStyle = metal;
     ctx.lineWidth = 2.4;
     ctx.beginPath();
-    ctx.arc(6, -9, 7, Math.PI, Math.PI * 2);
+    ctx.moveTo(5, -4);
+    ctx.quadraticCurveTo(14, -18, 22, -4);
     ctx.stroke();
+    // Body.
+    fillRoundedRect(ctx, -2, -8, 18, 16, 5, bodyFill);
+    ctx.strokeStyle = metal;
+    ctx.lineWidth = 1.2;
+    roundedRectPath(ctx, -2, -8, 18, 16, 5);
+    ctx.stroke();
+    // Brass band.
+    ctx.fillStyle = brass;
+    ctx.fillRect(-2, -1, 18, 2);
+    // Long spout angling down-left.
+    ctx.strokeStyle = metal;
+    ctx.lineWidth = 3;
+    ctx.beginPath();
+    ctx.moveTo(-2, 2);
+    ctx.lineTo(-12, 9);
+    ctx.stroke();
+    // Flared rose head, clearly wider than the spout tube.
+    fillRoundedRect(ctx, -20, 6, 11, 7, 2, brass);
+    ctx.fillStyle = active ? '#8a5a26' : '#5a6b62';
+    for (let i = 0; i < 3; i += 1) {
+      ctx.beginPath();
+      ctx.arc(-17 + i * 3.2, 9.5, 0.9, 0, Math.PI * 2);
+      ctx.fill();
+    }
   } else if (toolId === 'seed') {
     fillRoundedRect(ctx, -10, -6, 22, 17, 6, active ? '#c9873b' : '#8f7a5b');
     ctx.fillStyle = active ? '#ffe6ab' : '#c0ab8a';
