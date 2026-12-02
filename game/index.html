@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link rel="icon" href="data:," />
+  <title>Moonwell Garden — a night gardening game</title>
+  <style>
+    :root { color-scheme: dark; }
+    html, body {
+      margin: 0;
+      height: 100%;
+      background: #0b0f14;
+      overflow: hidden;
+    }
+    body {
+      display: grid;
+      place-items: center;
+      font-family: "Trebuchet MS", sans-serif;
+    }
+    #game {
+      display: block;
+      width: min(100vw, 1280px);
+      height: auto;
+      aspect-ratio: 16 / 9;
+      background: #150f2b;
+      box-shadow: 0 24px 80px rgba(0, 0, 0, 0.65);
+      touch-action: none;
+      cursor: default;
+    }
+  </style>
+</head>
+<body>
+  <canvas id="game" width="1280" height="720" aria-label="Moonwell Garden, a night gardening game"></canvas>
+  <script type="module" src="./src/main.js"></script>
+</body>
+</html>
